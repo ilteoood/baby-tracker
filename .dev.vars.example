@@ -1,0 +1,16 @@
+# Copy to .dev.vars for local Wrangler only. Never commit real credentials.
+# Exactly 1 returns login/invite links in API responses and skips email verification.
+# Production must use DEV_MODE="0" in wrangler.toml; never deploy with 1.
+DEV_MODE=1
+
+# Sender must be verified in Brevo when testing real email with DEV_MODE=0.
+MAIL_FROM="Aurora <aurora@example.com>"
+# Replace the empty placeholder only when testing Brevo email locally.
+BREVO_API_KEY=""
+
+# Generate a matching pair with: npx --yes web-push generate-vapid-keys
+# Empty placeholders disable push locally. Replace both to test real push.
+# npm run dev:api overrides VAPID_PUBLIC_KEY to empty; use npx wrangler dev instead.
+VAPID_PUBLIC_KEY=""
+VAPID_PRIVATE_KEY=""
+VAPID_SUBJECT="mailto:owner@example.com"

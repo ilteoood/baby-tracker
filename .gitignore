@@ -1,0 +1,10 @@
+target/
+build/
+web/node_modules/
+web/dist/
+web/dev-dist/
+node_modules/
+.wrangler/
+.dev.vars
+.DS_Store
+*.log

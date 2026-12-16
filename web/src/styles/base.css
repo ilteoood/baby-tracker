@@ -1,0 +1,180 @@
+:root {
+	--font-body: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+	--font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+
+	--bg: #faf6ef;
+	--surface: #fffdf8;
+	--surface-sunken: #f3ecdf;
+	--ink: #2f3a31;
+	--muted: #7b8479;
+	--text-soft: #586458;
+	--border: #e9e0d0;
+	--border-strong: #d8ccb6;
+
+	--sage: #6b8f71;
+	--sage-deep: #4a6e51;
+	--sage-tint: #e4ece0;
+	--terracotta: #d98c6a;
+	--terracotta-deep: #a9553a;
+	--terracotta-tint: #f8e4d9;
+	--danger: #a8402f;
+	--danger-tint: #f7dfd8;
+
+	--tile-feed-bg: #f8e4d9;
+	--tile-feed-dot: #d98c6a;
+	--tile-pee-bg: #dfeaec;
+	--tile-pee-dot: #5f94a3;
+	--tile-poop-bg: #f0e4cb;
+	--tile-poop-dot: #b0853f;
+	--tile-sleep-bg: #e5e2f1;
+	--tile-sleep-dot: #877fb3;
+
+	--radius-card: 20px;
+	--radius-control: 16px;
+	--tap: 56px;
+	--shadow-soft:
+		0 1px 2px rgb(60 48 30 / 6%), 0 8px 24px -10px rgb(60 48 30 / 18%);
+	--shadow-lift:
+		0 2px 4px rgb(60 48 30 / 8%), 0 18px 40px -14px rgb(60 48 30 / 28%);
+	--scrim: rgb(47 58 49 / 45%);
+	--focus: 0 0 0 3px var(--bg), 0 0 0 5px var(--sage-deep);
+
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	--bg: #1d211c;
+	--surface: #262b24;
+	--surface-sunken: #1a1d19;
+	--ink: #ede7da;
+	--muted: #9aa396;
+	--text-soft: #b4bcaf;
+	--border: #363d34;
+	--border-strong: #465043;
+
+	--sage: #8db394;
+	--sage-deep: #9cc2a3;
+	--sage-tint: #2d3a2e;
+	--terracotta: #e4a084;
+	--terracotta-deep: #eeb097;
+	--terracotta-tint: #3b2e27;
+	--danger: #f0a090;
+	--danger-tint: #3d2824;
+
+	--tile-feed-bg: #3a2c25;
+	--tile-feed-dot: #c47c5d;
+	--tile-pee-bg: #25363a;
+	--tile-pee-dot: #4f8392;
+	--tile-poop-bg: #373022;
+	--tile-poop-dot: #9a7433;
+	--tile-sleep-bg: #2d2c40;
+	--tile-sleep-dot: #7068a0;
+
+	--shadow-soft: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px -10px rgb(0 0 0 / 50%);
+	--shadow-lift: 0 2px 4px rgb(0 0 0 / 35%), 0 18px 40px -14px rgb(0 0 0 / 60%);
+	--scrim: rgb(8 10 8 / 62%);
+
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+	overscroll-behavior-y: none;
+}
+
+body:has(dialog[open]) {
+	overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	font-weight: 600;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+	touch-action: manipulation;
+}
+
+button:disabled {
+	cursor: not-allowed;
+}
+
+:focus-visible {
+	outline: none;
+	box-shadow: var(--focus);
+}
+
+::selection {
+	background: var(--sage-tint);
+	color: var(--ink);
+}
+
+::placeholder {
+	color: var(--muted);
+}
+
+.tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
