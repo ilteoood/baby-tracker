@@ -15,13 +15,13 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "baby-tracker"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "8280a822-a1a6-4513-8b9f-b202bbe9c0b1"
 migrations_dir = "migrations"
 
 # Secrets (not stored here): wrangler secret put VAPID_PRIVATE_KEY / BREVO_API_KEY
 # Generate VAPID keys with: npx web-push generate-vapid-keys
 [vars]
-VAPID_PUBLIC_KEY = "REPLACE_WITH_VAPID_PUBLIC_KEY"
+VAPID_PUBLIC_KEY = "BD4uWi7ZFIFpHX6vqWEVC2dNc9Q8jKTU8FoN2D820DAGtvo22shJkvddmYYQ-y9DLlAuciuL3CKva_2-CLSFnYw"
 VAPID_SUBJECT = "mailto:matteopietro.dazzi@gmail.com"
-MAIL_FROM = "Aurora <aurora@ilteoood.xyz>"
+MAIL_FROM = "matteopietro.dazzi@gmail.com"
 DEV_MODE = "0"
