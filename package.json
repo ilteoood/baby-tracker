@@ -1,0 +1,19 @@
+{
+  "name": "baby-tracker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "wrangler dev --var DEV_MODE:1 --var VAPID_PUBLIC_KEY: --var VAPID_SUBJECT:mailto:test@example.com --var MAIL_FROM:'Aurora <aurora@example.com>'",
+    "dev:web": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "test": "cargo test && npm --prefix web test",
+    "lint": "cargo fmt --check && cargo clippy --target wasm32-unknown-unknown -- -D warnings && npm --prefix web run lint",
+    "deploy": "npm --prefix web run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wrangler": "^4.0.0"
+  }
+}
