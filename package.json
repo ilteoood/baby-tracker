@@ -13,7 +13,7 @@
     "deploy": "npm --prefix web run build && wrangler deploy"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2",
+    "concurrently": "^10.1.0",
     "wrangler": "^4.0.0"
   }
 }
